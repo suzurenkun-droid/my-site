@@ -60,6 +60,7 @@ content:
       - { name: headline, label: トップの大きな見出し（改行OK）, type: text }
       - { name: intro, label: トップの紹介文, type: text }
       - { name: heroImage, label: トップのメイン写真, type: image }
+      - { name: concept, label: コンセプト（空行で段落を分けられます）, type: text }
       - { name: photoIntro, label: 写真欄の説明, type: text }
       - { name: paintingIntro, label: 絵画欄の説明, type: text }
       - { name: writingIntro, label: 文章欄の説明, type: text }
