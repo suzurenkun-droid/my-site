@@ -1,0 +1,70 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: posts
+    label: 文章
+    type: collection
+    path: content/posts
+    view:
+      fields: [title, date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: タイトル, type: string, required: true }
+      - { name: date, label: 日付, type: date, required: true }
+      - { name: excerpt, label: 書き出し（一覧に表示される短い文）, type: text }
+      - { name: cover, label: カバー画像（なくてもOK）, type: image }
+      - { name: draft, label: 下書き（オンにするとサイトに出ません）, type: boolean }
+      - { name: body, label: 本文, type: rich-text }
+
+  - name: photos
+    label: 写真
+    type: collection
+    path: content/photos
+    view:
+      fields: [title, date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: タイトル, type: string, required: true }
+      - { name: image, label: 写真, type: image, required: true }
+      - { name: place, label: 撮影地, type: string }
+      - { name: date, label: 撮影日, type: date, required: true }
+
+  - name: paintings
+    label: 絵画
+    type: collection
+    path: content/paintings
+    view:
+      fields: [title, date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: 作品名, type: string, required: true }
+      - { name: image, label: 作品の画像, type: image, required: true }
+      - { name: medium, label: 画材（例：油彩・キャンバス）, type: string }
+      - { name: size, label: サイズ（例：F6）, type: string }
+      - { name: date, label: 制作日, type: date, required: true }
+
+  - name: settings
+    label: サイトの設定
+    type: file
+    path: content/settings.json
+    fields:
+      - { name: name, label: 名前, type: string }
+      - { name: headline, label: トップの大きな見出し（改行OK）, type: text }
+      - { name: intro, label: トップの紹介文, type: text }
+      - { name: heroImage, label: トップのメイン写真, type: image }
+      - { name: photoIntro, label: 写真欄の説明, type: text }
+      - { name: paintingIntro, label: 絵画欄の説明, type: text }
+      - { name: writingIntro, label: 文章欄の説明, type: text }
+      - { name: profile, label: 自己紹介, type: text }
+      - { name: portrait, label: プロフィール写真, type: image }
+      - { name: instagram, label: Instagram のURL, type: string }
+      - { name: x, label: X のURL, type: string }
+      - { name: email, label: メールアドレス, type: string }
