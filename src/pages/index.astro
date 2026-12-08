@@ -27,7 +27,19 @@ const img = (src?: string | null) => (src ? (src.startsWith('/') ? base + src : 
     </div>
   </section>
 
-  <section class="bg-gray" id="photo">
+  {settings.concept && (
+    <section class="bg-gray" id="concept">
+      <div class="wrap concept">
+        <p class="eyebrow">RE-VIEW PROJECT CONCEPT</p>
+        <h2>RE-VIEW <span>内省</span> と REVIEW <span>批評</span></h2>
+        <div class="concept-body">
+          {settings.concept.split(/\n\s*\n/).map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="bg-white" id="photo">
     <div class="wrap">
       <div class="sec-head"><h2>写真</h2><p>{settings.photoIntro}</p></div>
       {photos.length === 0 ? <p class="empty">まだ写真はありません。</p> : (
@@ -43,7 +55,7 @@ const img = (src?: string | null) => (src ? (src.startsWith('/') ? base + src : 
     </div>
   </section>
 
-  <section class="bg-white" id="painting">
+  <section class="bg-gray" id="painting">
     <div class="wrap">
       <div class="sec-head"><h2>絵画</h2><p>{settings.paintingIntro}</p></div>
       {paintings.length === 0 ? <p class="empty">まだ作品はありません。</p> : (
@@ -59,7 +71,7 @@ const img = (src?: string | null) => (src ? (src.startsWith('/') ? base + src : 
     </div>
   </section>
 
-  <section class="bg-gray" id="writing">
+  <section class="bg-white" id="writing">
     <div class="wrap">
       <div class="sec-head"><h2>文章</h2><p>{settings.writingIntro}</p></div>
       {posts.length === 0 ? <p class="empty">まだ記事はありません。</p> : (
@@ -76,7 +88,7 @@ const img = (src?: string | null) => (src ? (src.startsWith('/') ? base + src : 
     </div>
   </section>
 
-  <section class="bg-white" id="about">
+  <section class="bg-gray" id="about">
     <div class="wrap about">
       <div class="portrait">{settings.portrait && <img src={img(settings.portrait)} alt={settings.name} />}</div>
       <div class="about-text">
@@ -91,3 +103,16 @@ const img = (src?: string | null) => (src ? (src.startsWith('/') ? base + src : 
     </div>
   </section>
 </Base>
+
+<style is:global>
+  .concept { max-width: 760px; text-align: center; }
+  .concept h2 { margin: 16px 0 40px; font-size: clamp(28px, 4.5vw, 40px); font-weight: 700; letter-spacing: -.02em; line-height: 1.3; }
+  .concept h2 span { font-size: .5em; font-weight: 500; color: var(--sub); vertical-align: middle; }
+  .concept-body { display: flex; flex-direction: column; gap: 20px; text-align: left; }
+  .concept-body p { margin: 0; font-size: 17px; line-height: 2; }
+  #photo .work .pic { background: var(--gray); }
+  #painting .work .pic { background: var(--white); }
+  #writing .row:hover { background: var(--gray); }
+  #about .portrait { background: var(--white); }
+  footer { background: var(--white); }
+</style>
